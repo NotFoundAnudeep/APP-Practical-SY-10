@@ -1,1 +1,54 @@
+from abc import ABC, abstractmethod
 
+# Abstract base class
+class TravelMode(ABC):
+
+    # Abstract method
+    @abstractmethod
+    def travel(self):
+        pass
+
+# Bike strategy
+class Bike(TravelMode):
+    def travel(self):
+        return "Travelling by Bike"
+
+# Bus strategy
+class Bus(TravelMode):
+    def travel(self):
+        return "Travelling by Bus"
+
+# Train strategy
+class Train(TravelMode):
+    def travel(self):
+        return "Travelling by Train"
+
+# Context class
+class Traveller:
+    def _init_(self, mode):
+        self.mode = mode
+
+    # Change travel mode
+    def change_mode(self, mode):
+        self.mode = mode
+
+    # Execute selected strategy
+    def start_trip(self):
+        return self.mode.travel()
+
+# Take input from user
+choice = input("Select travel mode (bike/bus/train): ").lower(
+
+# Select strategy based on user input
+if choice == "bike":
+    person = Traveller(Bike())
+elif choice == "bus":
+    person = Traveller(Bus())
+elif choice == "train":
+    person = Traveller(Train())
+else:
+    print("Invalid choice! Bike selected by default.")
+    person = Traveller(Bike())
+
+# Display result
+print(person.start_trip())
