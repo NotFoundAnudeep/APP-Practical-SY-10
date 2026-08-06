@@ -1,1 +1,83 @@
+class Library:
 
+    # Constructor
+    def _init_(self):
+
+        # List of books
+        self.books = ["Python", "C Programming", "Java", "DBMS"]
+
+        # List of users
+        self.users = ["Aman", "Riya", "Kunal"]
+
+    # Display all books
+    def display_books(self):
+        print("\nAvailable Books:")
+        for book in self.books:
+            print(book)
+
+    # Borrow a book
+    def borrow(self):
+
+        name = input("Enter your name: ")
+
+        if name not in self.users:
+            print("User not found!")
+            return
+
+        book = input("Enter book name: ")
+
+        if book in self.books:
+            self.books.remove(book)
+            print("Book borrowed successfully.")
+        else:
+            print("Book is not available.")
+
+    # Return a book
+    def return_book(self):
+
+        name = input("Enter your name: ")
+
+        if name not in self.users:
+            print("User not found!")
+            return
+
+        book = input("Enter book name: ")
+
+        self.books.append(book)
+        print("Book returned successfully.")
+
+
+# Create object
+lib = Library()
+
+# Main menu
+while True:
+
+    print("\n------ Library Management ------")
+    print("1. Show Books")
+    print("2. Borrow Book")
+    print("3. Return Book")
+    print("4. Exit")
+
+    choice = input("Enter your choice: ")
+
+    # Show all books
+    if choice == "1":
+        lib.display_books()
+
+    # Borrow book
+    elif choice == "2":
+        lib.borrow()
+
+    # Return book
+    elif choice == "3":
+        lib.return_book()
+
+    # Exit program
+    elif choice == "4":
+        print("Thank You!")
+        break
+
+    # Invalid input
+    else:
+        print("Invalid Choice")
