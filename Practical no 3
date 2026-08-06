@@ -1,0 +1,60 @@
+# Parent Class (Base Strategy)
+class PaymentMethod:
+
+    # This method will be overridden in child classes
+    def pay(self, amount):
+        pass
+
+
+# UPI Payment Strategy
+class UPIPayment(PaymentMethod):
+
+    # Override the parent method
+    def pay(self, amount):
+        print(f"Paid ₹{amount} using UPI")
+
+
+# Cash Payment Strategy
+class CashPayment(PaymentMethod):
+
+    # Override the parent method
+    def pay(self, amount):
+        print(f"Paid ₹{amount} using Cash")
+
+
+# Context Class
+class PaymentManager:
+
+    # Constructor
+    def _init_(self, strategy):
+        self.strategy = strategy
+
+    # Change payment method at runtime
+    def set_strategy(self, strategy):
+        self.strategy = strategy
+
+    # Execute payment
+    def make_payment(self, amount):
+        self.strategy.pay(amount)
+
+
+# -----------------------------
+# Main Program
+# -----------------------------
+
+# Create UPI Payment Strategy
+upi = UPIPayment()
+
+# Give strategy to context
+payment = PaymentManager(upi)
+
+# Make payment
+payment.make_payment(1500)
+
+# Change strategy
+cash = CashPayment()
+
+payment.set_strategy(cash)
+
+# Make another payment
+payment.make_payment(700)
